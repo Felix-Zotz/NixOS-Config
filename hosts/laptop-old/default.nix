@@ -33,7 +33,6 @@
     nix_switch = "sudo nixos-rebuild switch --flake ~/.config/nixos#Laptop-old";
     nix_try-run = "sudo nixos-rebuild dry-run --flake ~/.config/nixos#Laptop-old";
     nix_test = "sudo nixos-rebuild test --flake ~/.config/nixos#Laptop-old";
-    batt = "cat /sys/class/power_supply/BAT*/capacity";
   };
 
   services.syncthing.settings = {
