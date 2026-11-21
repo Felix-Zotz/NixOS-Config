@@ -38,7 +38,7 @@
 
     settings = {
       machineLearning.duplicateDetection = {
-        maxDistance = 0.03;
+        maxDistance = 0.04;
       };
       ffmpeg = {
         targetVideoCodec = "hevc";
