@@ -92,4 +92,12 @@
     };
   };
 
+  boot.kernelParams = [
+    "nvme_core.default_ps_max_latency_us=0" # disable NVMe APST
+    "pcie_aspm=off"
+    "processor.max_cstate=1"
+    "intel_idle.max_cstate=1"
+  ];
+  powerManagement.scsiLinkPolicy = "max_performance"; # SATA LPM off (log shows lpm-pol 3)
+
 }
