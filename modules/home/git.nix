@@ -12,7 +12,7 @@
       };
       signing = {
         format = "ssh";
-        key = "~/.ssh/id_ed25519_signing.pub";
+        key = "~/.ssh/id_ed25519_codeberg.pub";
         signByDefault = true;
       };
     };
@@ -25,6 +25,6 @@
   };
 
   xdg.configFile."git/allowed_signers".text =
-    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMlZEw2xxvBhtHOeBrfozPmKAu382eKy8dm7jlKuD4e3 felix.zotz@gmail.com signing";
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIC5UldKvpHRst8XtC4hHV5SNmvPA4yKXLIM44A/dlRgP SSH-Key Codeberg Workstation-Server";
   services.ssh-agent.enable = true;
 }
