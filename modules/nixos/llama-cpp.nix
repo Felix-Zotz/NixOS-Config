@@ -1,17 +1,35 @@
 { pkgs, ... }: {
   services.llama-cpp = {
     enable = true;
-    package = pkgs.llama-cpp.override { vulkanSupport = true; };
+    package = pkgs.llama-cpp;
+
     settings = {
       host = "127.0.0.1";
       port = 8012;
-      hf-repo = "bartowski/Qwen2.5-Coder-3B-GGUF:Q6_K";
-      n-gpu-layers = 99;
-      ctx-size = 8192;
+
+      hf-repo = "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS";
+
+      n-gpu-layers = 0;
+      threads = 6;
+      threads-batch = 12;
+
+      ctx-size = 65536;
       parallel = 1;
-      batch-size = 1024;
-      ubatch-size = 512;
-      cache-reuse = 256;
+      cache-ram = 2048;
+      ctx-checkpoints = 8;
+
+      load-mode = "mmap";
+      lazy-mode = "on";
+      override-tensor = "per_layer_token_embd=CPU";
+
+      spec-type = "draft-mtp";
+      spec-draft-n-max = 2;
+
+      temp = 1.0;
+      top-p = 0.95;
+      top-k = 20;
+      min-p = 0.0;
+      presence-penalty = 0.0;
     };
   };
 }
