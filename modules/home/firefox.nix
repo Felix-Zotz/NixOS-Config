@@ -53,10 +53,6 @@
                 name = "AI";
                 bookmarks = [
                   {
-                    name = "Open WebUI";
-                    url = "http://192.168.178.176:8080";
-                  }
-                  {
                     name = "Gemini";
                     url = "https://gemini.google.com/app";
                   }

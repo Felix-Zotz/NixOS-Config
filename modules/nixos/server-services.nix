@@ -1,15 +1,19 @@
 { pkgs, ... }: {
-  services.open-webui = {
     enable = true;
-    port = 8080;
-    host = "0.0.0.0";
-    openFirewall = true;
-    environment = {
-      OPENAI_API_BASE_URLS = "https://openrouter.ai/api/v1";
-      WEBUI_AUTH = "true";
-      ANONYMIZED_TELEMETRY = "false";
     };
   };
+
+  # services.open-webui = {
+  #   enable = true;
+  #   port = 8080;
+  #   host = "0.0.0.0";
+  #   openFirewall = true;
+  #   environment = {
+  #     OPENAI_API_BASE_URLS = "https://openrouter.ai/api/v1";
+  #     WEBUI_AUTH = "true";
+  #     ANONYMIZED_TELEMETRY = "false";
+  #   };
+  # };
 
   services.opencloud = {
     enable = true;
