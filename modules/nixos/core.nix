@@ -47,7 +47,10 @@
       PermitRootLogin = "no";
     };
   };
-  networking.firewall.allowedTCPPorts = [ 22 ];
+  networking.firewall.allowedTCPPorts = [
+    22
+    4096
+  ];
 
   nix.settings = {
     experimental-features = [
