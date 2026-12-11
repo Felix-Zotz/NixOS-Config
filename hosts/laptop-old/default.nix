@@ -8,6 +8,7 @@
     ../../modules/nixos/core.nix
     ../../modules/nixos/gpu.nix
     ../../modules/nixos/headless-boot.nix
+    ../../modules/nixos/stylix.nix
     ../../modules/nixos/sway.nix
     ../../modules/nixos/syncthing.nix
 
