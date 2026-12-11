@@ -8,6 +8,8 @@
       port = 8012;
 
       hf-repo = "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS";
+      alias = "Qwen4-35B";
+      jinja = true;
 
       n-gpu-layers = 0;
       threads = 6;
