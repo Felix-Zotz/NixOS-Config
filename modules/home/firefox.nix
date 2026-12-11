@@ -96,6 +96,10 @@
                 ];
               }
               {
+                name = "Codeberg";
+                url = "https://codeberg.org";
+              }
+              {
                 name = "Github";
                 url = "https://github.com";
               }
