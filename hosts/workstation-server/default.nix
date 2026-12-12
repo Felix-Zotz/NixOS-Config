@@ -7,6 +7,7 @@
     ../../modules/nixos/core.nix
     ../../modules/nixos/gpu-intel.nix
     ../../modules/nixos/llama-cpp.nix
+    ../../modules/nixos/opencode.nix
     ../../modules/nixos/server-services.nix
     ../../modules/nixos/stylix.nix
     ../../modules/nixos/headless-boot.nix

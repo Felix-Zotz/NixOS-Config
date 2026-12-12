@@ -26,7 +26,6 @@
       ../../modules/home/helix.nix
       ../../modules/home/keepassxc.nix
       ../../modules/home/media_viewer.nix
-      ../../modules/home/opencode.nix
       ../../modules/home/shell.nix
       ../../modules/home/sway.nix
       ../../modules/home/toolchains.nix
