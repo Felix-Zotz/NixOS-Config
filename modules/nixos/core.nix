@@ -49,7 +49,6 @@
   };
   networking.firewall.allowedTCPPorts = [
     22
-    4096
   ];
 
   nix.settings = {

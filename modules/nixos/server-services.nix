@@ -1,19 +1,67 @@
-{ pkgs, ... }: {
+{ pkgs, ... }:
+let
+  lanAddress = "192.168.178.176";
+  internalCA = "/var/lib/caddy/.local/share/caddy/pki/authorities/local";
+in
+{
+  services.caddy = {
     enable = true;
+
+    extraConfig = ''
+      http://${lanAddress} {
+        handle /root.crt {
+          root * ${internalCA}
+          header Content-Type "application/x-x509-ca-cert"
+          file_server
+        }
+        handle {
+          respond 404
+        }
+      }
+    '';
+
+    virtualHosts = {
+      "immich.home.arpa".extraConfig = ''
+        tls internal
+        reverse_proxy 127.0.0.1:2283
+      '';
+      "cloud.home.arpa".extraConfig = ''
+        tls internal
+        reverse_proxy 127.0.0.1:9200
+      '';
+      "opencode.home.arpa".extraConfig = ''
+        tls internal
+        reverse_proxy 127.0.0.1:4096
+      '';
     };
   };
 
-  # services.open-webui = {
-  #   enable = true;
-  #   port = 8080;
-  #   host = "0.0.0.0";
-  #   openFirewall = true;
-  #   environment = {
-  #     OPENAI_API_BASE_URLS = "https://openrouter.ai/api/v1";
-  #     WEBUI_AUTH = "true";
-  #     ANONYMIZED_TELEMETRY = "false";
-  #   };
-  # };
+  services.dnsmasq = {
+    enable = true;
+    resolveLocalQueries = false;
+    settings = {
+      listen-address = [ lanAddress ];
+      bind-interfaces = true;
+      address = "/home.arpa/${lanAddress}";
+      domain-needed = true;
+      bogus-priv = true;
+    };
+  };
+
+  systemd.services.dnsmasq = {
+    wants = [ "network-online.target" ];
+    after = [ "network-online.target" ];
+    serviceConfig.RestartSec = "2s";
+  };
+
+  networking.firewall = {
+    allowedTCPPorts = [
+      53
+      80
+      443
+    ];
+    allowedUDPPorts = [ 53 ];
+  };
 
   services.opencloud = {
     enable = true;
