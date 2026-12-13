@@ -32,93 +32,60 @@ let
       headers.Authorization = "Bearer {env:TAVILY_API_KEY}";
     };
 
-    permissions =
-      [
-        {
-          action = "*";
-          resource = "*";
-          effect = "ask";
-        }
-        {
-          action = "read";
-          resource = "${projectDir}/*";
-          effect = "allow";
-        }
-      ]
-      ++ map
-        (resource: {
-          action = "shell";
-          resource = resource;
-          effect = "allow";
-        })
-        [
-          # Exact commands only. Wildcards would also match flags like
-          # `git diff --output=...` (writes) or `rg --pre ...` (executes).
-          "git status"
-          "git status --short"
-          "git status --porcelain"
-          "git status --porcelain=v2"
-          "git diff"
-          "git diff --stat"
-          "git log"
-          "git log --oneline"
-          "git log --stat"
-          "ls"
-          "ls -a"
-          "ls -l"
-          "ls -la"
-          "ls -lh"
-          "pwd"
-        ]
-      ++ [
-        {
-          action = "read";
-          resource = "**/.env*";
-          effect = "deny";
-        }
-        {
-          action = "read";
-          resource = "*.env*";
-          effect = "deny";
-        }
-        {
-          action = "read";
-          resource = "**/*.pem";
-          effect = "deny";
-        }
-        {
-          action = "read";
-          resource = "*.pem";
-          effect = "deny";
-        }
-        # The service's own credentials/state must stay out of the read tool,
-        # even if a model asks. `*.env*` does not match `/proc/*/environ`.
-        {
-          action = "read";
-          resource = "/proc/*/environ";
-          effect = "deny";
-        }
-        {
-          action = "read";
-          resource = "/etc/opencode/*";
-          effect = "deny";
-        }
-        {
-          action = "read";
-          resource = "/var/lib/opencode/*";
-          effect = "deny";
-        }
-        {
-          action = "shell";
-          resource = "git push*";
-          effect = "deny";
-        }
-        {
-          action = "external_directory";
-          resource = "*";
-          effect = "deny";
-        }
-      ];
+    permissions = [
+      {
+        action = "*";
+        resource = "*";
+        effect = "allow";
+      }
+    ]
+    ++ [
+      {
+        action = "read";
+        resource = "**/.env*";
+        effect = "deny";
+      }
+      {
+        action = "read";
+        resource = "*.env*";
+        effect = "deny";
+      }
+      {
+        action = "read";
+        resource = "**/*.pem";
+        effect = "deny";
+      }
+      {
+        action = "read";
+        resource = "*.pem";
+        effect = "deny";
+      }
+      {
+        action = "read";
+        resource = "/proc/*/environ";
+        effect = "deny";
+      }
+      {
+        action = "read";
+        resource = "/etc/opencode/*";
+        effect = "deny";
+      }
+      {
+        action = "read";
+        resource = "/var/lib/opencode/*";
+        effect = "deny";
+      }
+      {
+        action = "shell";
+        resource = "git push*";
+        effect = "deny";
+      }
+      {
+        action = "external_directory";
+        resource = "*";
+        effect = "deny";
+      }
+    ];
   };
 in
 {
