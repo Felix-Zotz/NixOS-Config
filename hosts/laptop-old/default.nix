@@ -11,6 +11,7 @@
     ../../modules/nixos/stylix.nix
     ../../modules/nixos/sway.nix
     ../../modules/nixos/syncthing.nix
+    ../../modules/nixos/wireguard.nix
 
     ../../users/felix
   ];
