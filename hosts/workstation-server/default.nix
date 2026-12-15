@@ -1,9 +1,10 @@
-{ pkgs, ... }: {
+{ ... }: {
   imports = [
     ./hardware.nix
     ./disko.nix
 
     ../../modules/nixos/audio.nix
+    ../../modules/nixos/boot.nix
     ../../modules/nixos/core.nix
     ../../modules/nixos/gpu-intel.nix
     ../../modules/nixos/llama-cpp.nix
@@ -18,13 +19,6 @@
   ];
 
   networking.hostName = "Workstation-Server";
-
-  boot.loader.systemd-boot = {
-    enable = true;
-    configurationLimit = 5;
-  };
-  boot.loader.efi.canTouchEfiVariables = true;
-  boot.kernelPackages = pkgs.linuxPackages_latest;
 
   networking.useNetworkd = true;
   services.resolved.enable = true;
@@ -60,38 +54,6 @@
   };
 
   system.stateVersion = "26.05";
-
-  home-manager.users.felix.home.shellAliases = {
-    nix_build = "sudo nixos-rebuild build --flake ~/.config/nixos#Workstation-Server";
-    nix_switch = "sudo nixos-rebuild switch --flake ~/.config/nixos#Workstation-Server";
-    nix_dry-run = "sudo nixos-rebuild dry-run --flake ~/.config/nixos#Workstation-Server";
-    nix_test = "sudo nixos-rebuild test --flake ~/.config/nixos#Workstation-Server";
-  };
-
-  services.syncthing.settings = {
-    gui.user = "workstation-server";
-    devices = {
-      "laptop-old" = {
-        id = "MVTFPRM-UDZYEMD-2VWJTFS-LU232HO-JHQLRMM-OMCPXQU-MD2MGLV-NXYQKAF";
-      };
-    };
-    folders = {
-      "passwords" = {
-        devices = [
-          "laptop-old"
-          "smartphone"
-          "iPad"
-        ];
-      };
-      "markdown" = {
-        devices = [
-          "laptop-old"
-          "smartphone"
-          "iPad"
-        ];
-      };
-    };
-  };
 
   boot.kernelParams = [
     "nvme_core.default_ps_max_latency_us=0" # disable NVMe APST

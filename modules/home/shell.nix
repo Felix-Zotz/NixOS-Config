@@ -1,4 +1,8 @@
-{ pkgs, ... }: {
+{ pkgs, config, ... }:
+let
+  flake = "~/.config/nixos#${config.networking.hostName}";
+in
+{
   programs = {
     bash.enable = true;
     fish.enable = true;
@@ -25,5 +29,9 @@
     down = "systemctl poweroff";
     sus = "systemctl suspend";
     nix_update = "nix flake update --flake ~/.config/nixos";
+    nix_build = "sudo nixos-rebuild build --flake ${flake}";
+    nix_switch = "sudo nixos-rebuild switch --flake ${flake}";
+    nix_dry-run = "sudo nixos-rebuild dry-run --flake ${flake}";
+    nix_test = "sudo nixos-rebuild test --flake ${flake}";
   };
 }
