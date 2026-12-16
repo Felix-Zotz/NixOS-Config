@@ -10,7 +10,7 @@
         scrolloff = 10;
         mouse = false;
         shell = [
-          "fish"
+          "zsh"
           "-c"
         ];
         line-number = "relative";

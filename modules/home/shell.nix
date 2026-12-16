@@ -1,11 +1,63 @@
-{ pkgs, hostName, ... }:
+{ pkgs, hostName, lib, ... }:
 let
   flake = "~/.config/nixos#${hostName}";
+  isWorkstationServer = hostName == "Workstation-Server";
+  aiScript = pkgs.writeText "zsh-ai-llama.zsh" (
+    lib.replaceStrings
+      [
+        "@CURL@"
+        "@JQ@"
+        "@ZSH_AI_PLUGIN@"
+      ]
+      [
+        "${pkgs.curl}/bin/curl"
+        "${pkgs.jq}/bin/jq"
+        "${pkgs.zsh-ai}/share/zsh-ai/zsh-ai.plugin.zsh"
+      ]
+      (builtins.readFile ./zsh/ai.zsh)
+  );
 in
 {
   programs = {
     bash.enable = true;
-    fish.enable = true;
+    zsh = {
+      enable = true;
+      enableCompletion = true;
+      autosuggestion = {
+        enable = true;
+        strategy = [
+          "history"
+          "completion"
+        ];
+        highlight = "fg=8";
+      };
+      syntaxHighlighting.enable = true;
+      history = {
+        size = 100000;
+        save = 100000;
+        share = true;
+        extended = true;
+        ignoreDups = true;
+        ignoreSpace = true;
+      };
+      setOptions = [
+        "INTERACTIVE_COMMENTS"
+        "NO_BEEP"
+      ];
+      initContent = lib.mkOrder 960 (
+        ''
+          # Keep completion menus navigable and the prompt dynamic.
+          setopt auto_menu prompt_subst
+        ''
+        + lib.optionalString isWorkstationServer ''
+          source ${aiScript}
+        ''
+      );
+    };
+    starship = {
+      enable = true;
+      enableZshIntegration = true;
+    };
   };
   programs.direnv = {
     enable = true;
@@ -20,6 +72,9 @@ in
     spotify-player
     pulseaudio
     tmux
+    coreutils
+    curl
+    jq
   ];
   services.playerctld.enable = true;
 

@@ -32,8 +32,11 @@
     ];
   };
 
-  programs.fish.enable = true;
-  users.defaultUserShell = pkgs.fish;
+  programs.zsh = {
+    enable = true;
+    enableGlobalCompInit = false;
+  };
+  users.defaultUserShell = pkgs.zsh;
 
   security.sudo.extraConfig = ''
     Defaults env_keep += "XDG_CONFIG_HOME"
