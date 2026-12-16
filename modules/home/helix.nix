@@ -171,7 +171,7 @@
         };
 
         harper = {
-          command = "${pkgs.harper}/bin/harper";
+          command = "${pkgs.harper}/bin/harper-ls";
           args = [ "--stdio" ];
         };
 
