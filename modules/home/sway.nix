@@ -63,6 +63,8 @@
           "XF86MonBrightnessDown" = "exec ${pkgs.ddcutil}/bin/ddcutil setvcp 10 - 5";
 
           "${modifier}+space" = "input type:keyboard xkb_switch_layout next";
+
+          "${modifier}+t" = "exec ${pkgs.firefox}/bin/firefox";
         };
     };
   };
