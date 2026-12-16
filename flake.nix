@@ -39,12 +39,15 @@
             stylix.nixosModules.stylix
             ./hosts/${hostname}
             home-manager.nixosModules.home-manager
-            {
+            ({ config, ... }: {
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
-              home-manager.extraSpecialArgs = { inherit inputs; };
+              home-manager.extraSpecialArgs = {
+                inherit inputs;
+                hostName = config.networking.hostName;
+              };
               home-manager.backupFileExtension = "bak";
-            }
+            })
           ]
           ++ extraModules;
         };
