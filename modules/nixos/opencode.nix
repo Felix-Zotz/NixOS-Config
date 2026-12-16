@@ -85,6 +85,16 @@ let
         resource = "*";
         effect = "deny";
       }
+      {
+        action = "external_directory";
+        resource = "/tmp";
+        effect = "allow";
+      }
+      {
+        action = "external_directory";
+        resource = "/tmp/**";
+        effect = "allow";
+      }
     ];
   };
 in
@@ -98,6 +108,7 @@ in
 
   systemd.tmpfiles.rules = [
     "d ${projectDir} 0750 opencode opencode -"
+    "Z ${projectDir} - opencode opencode -"
     "d /etc/opencode 0750 root root -"
   ];
 
@@ -111,7 +122,9 @@ in
       clang
       coreutils
       curl
+      deadnix
       diffutils
+      fd
       file
       gawk
       gcc
@@ -120,15 +133,21 @@ in
       gnutar
       gzip
       jq
+      nix
+      nixfmt
       nodejs
       patch
       pkg-config
       procps
       python3
       ripgrep
+      ruff
+      statix
       unzip
+      uv
       which
       xz
+      yq-go
       zip
     ];
 
@@ -165,7 +184,10 @@ in
       PrivateTmp = true;
       PrivateDevices = true;
       NoNewPrivileges = true;
-      ReadWritePaths = [ projectDir ];
+      ReadWritePaths = [
+        projectDir
+        "/tmp"
+      ];
       ProtectKernelTunables = true;
       ProtectKernelModules = true;
       ProtectKernelLogs = true;
