@@ -1,4 +1,14 @@
-{ pkgs, ... }: {
+{ pkgs, ... }:
+let
+  spellcheckDictionaries = pkgs.symlinkJoin {
+    name = "firefox-spellcheck-dictionaries";
+    paths = [
+      pkgs.hunspellDicts.de_DE
+      pkgs.hunspellDicts.en_US
+    ];
+  };
+in
+{
   programs.firefox = {
     enable = true;
     nativeMessagingHosts = [ pkgs.keepassxc ];
@@ -40,6 +50,8 @@
         "browser.translations.enable" = false;
         "browser.translations.automaticallyPopup" = false;
         "browser.toolbars.bookmarks.visibility" = "always";
+        "spellchecker.dictionary" = "en-US,de-DE";
+        "spellchecker.dictionary_path" = "${spellcheckDictionaries}/share/hunspell";
       };
 
       bookmarks = {
