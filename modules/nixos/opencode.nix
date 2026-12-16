@@ -7,7 +7,7 @@ let
     "$schema" = "https://opencode.ai/config.json";
 
     autoupdate = false;
-    model = "llama-cpp/Qwen4-35B";
+    model = "openrouter/~deepseek/deepseek-flash-latest";
 
     provider = {
       "llama-cpp" = {
