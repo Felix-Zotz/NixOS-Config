@@ -7,7 +7,7 @@
       host = "127.0.0.1";
       port = 8012;
 
-      hf-repo = "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS";
+      hf-repo = "ukisai/Swift-Qwen4-35B-A3B-GGUF:IQ4_XS";
       alias = "Qwen4-35B";
       jinja = true;
 
