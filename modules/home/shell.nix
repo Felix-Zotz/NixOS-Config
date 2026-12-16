@@ -1,6 +1,6 @@
-{ pkgs, config, ... }:
+{ pkgs, hostName, ... }:
 let
-  flake = "~/.config/nixos#${config.networking.hostName}";
+  flake = "~/.config/nixos#${hostName}";
 in
 {
   programs = {
