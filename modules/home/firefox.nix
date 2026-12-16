@@ -16,6 +16,18 @@ in
       OfferToSaveLogins = false;
       PasswordManagerEnabled = false;
 
+      SearchEngines = {
+        Default = "Startpage";
+        Add = [
+          {
+            Name = "Startpage";
+            URLTemplate = "https://www.startpage.com/sp/search?query={searchTerms}";
+            Method = "GET";
+            IconURL = "https://www.startpage.com/sp/cdn/favicons/2026/favicon-32x32.png";
+          }
+        ];
+      };
+
       ExtensionSettings = {
         # uBlock Origin
         "uBlock0@raymondhill.net" = {
