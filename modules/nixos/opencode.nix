@@ -167,9 +167,6 @@ in
         "XDG_CACHE_HOME=${stateDir}/.cache"
         "OPENCODE_CONFIG=${opencodeConfig}"
         "OPENCODE_DISABLE_AUTOUPDATE=true"
-        # Project config loads after OPENCODE_CONFIG. Without this, a repo
-        # could add plugins/MCP servers or loosen the permission rules above.
-        "OPENCODE_DISABLE_PROJECT_CONFIG=1"
         "SHELL=${pkgs.bashInteractive}/bin/bash"
       ];
       EnvironmentFile = "/etc/opencode/opencode.env";
