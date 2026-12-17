@@ -1,8 +1,3 @@
-# NixOS Config
+# NixOS Configuration
 
 This is my personal NixOS configuration.
-
-## Usage of AI
-
-- Template configuraton.
-- Faster learning.
